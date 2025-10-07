@@ -1,109 +1,109 @@
 // Este ficheiro é o que faz a ligação do backend com o frontend. Aqui é onde se define a API que o frontend vai consumir.
 
 // Buscar todos os produtos
-export async function buscarProdutosAPI() {
+export async function buscarTarefasAPI() {
   try {
-    const response = await fetch('/api/produtos')
-    
+    const response = await fetch('/api/tarefas')
+
     if (!response.ok) {
       console.error('Erro na resposta:', response.status, response.statusText)
-      throw new Error('Erro ao carregar produtos')
+      throw new Error('Erro ao carregar tarefas')
     }
     
     const data = await response.json()
     return data
 
   } catch (error) {
-    console.error('Erro ao carregar produtos:', error)
+    console.error('Erro ao carregar tarefas:', error)
     throw error
   }
 }
 
-// Buscar produto por ID
-export async function buscarProdutoPorIdAPI(id) {
+// Buscar tarefa por ID
+export async function buscarTarefaPorIdAPI(id) {
   try {
-    const response = await fetch(`/api/produtos/${id}`)
+    const response = await fetch(`/api/tarefas/${id}`)
     
     if (!response.ok) {
       console.error('Erro na resposta:', response.status, response.statusText)
-      throw new Error('Erro ao carregar produto')
+      throw new Error('Erro ao carregar tarefa')
     }
     
     const data = await response.json()
     return data
 
   } catch (error) {
-    console.error('Erro ao carregar produto:', error)
+    console.error('Erro ao carregar tarefa:', error)
     throw error
   }
 }
 
-// Adicionar novo produto
-export async function adicionarProdutoAPI(dadosProduto) {
+// Adicionar nova tarefa
+export async function adicionarTarefaAPI(dadosTarefa) {
   try {
-    const response = await fetch('/api/produtos', {
+    const response = await fetch('/api/tarefas', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json'
       },
-      body: JSON.stringify(dadosProduto)
+      body: JSON.stringify(dadosTarefa)
     })
 
     if (!response.ok) {
       console.error('Erro na resposta:', response.status, response.statusText)
-      throw new Error('Erro ao adicionar produto')
+      throw new Error('Erro ao adicionar tarefa')
     }
     
     const resultado = await response.json()
     return resultado
 
   } catch (error) {
-    console.error('Erro ao adicionar produto:', error)
+    console.error('Erro ao adicionar tarefa:', error)
     throw error
   }
 }
 
-// Atualizar produto existente
-export async function atualizarProdutoAPI(id, dadosProduto) {
+// Atualizar tarefa existente
+export async function atualizarTarefaAPI(id, dadosTarefa) {
   try {
-    const response = await fetch(`/api/produtos/${id}`, {
+    const response = await fetch(`/api/tarefas/${id}`, {
       method: 'PUT',
       headers: {
         'Content-Type': 'application/json'
       },
-      body: JSON.stringify(dadosProduto)
+      body: JSON.stringify(dadosTarefa)
     })
 
     if (!response.ok) {
       console.error('Erro na resposta:', response.status, response.statusText)
-      throw new Error('Erro ao atualizar produto')
+      throw new Error('Erro ao atualizar tarefa')
     }
     
     const resultado = await response.json()
     return resultado
 
   } catch (error) {
-    console.error('Erro ao atualizar produto:', error)
+    console.error('Erro ao atualizar tarefa:', error)
     throw error
   }
 }
 
-// Eliminar produto
-export async function eliminarProdutoAPI(id) {
+// Eliminar tarefa
+export async function eliminarTarefaAPI(id) {
   try {
-    const response = await fetch(`/api/produtos/${id}`, { 
-      method: 'DELETE' 
+    const response = await fetch(`/api/tarefas/${id}`, {
+      method: 'DELETE'
     })
     
     if (!response.ok) {
       console.error('Erro na resposta:', response.status, response.statusText)
-      throw new Error('Erro ao eliminar produto')
+      throw new Error('Erro ao eliminar tarefa')
     }
 
     return true
 
   } catch (error) {
-    console.error('Erro ao eliminar produto:', error)
+    console.error('Erro ao eliminar tarefa:', error)
     throw error
   }
 }

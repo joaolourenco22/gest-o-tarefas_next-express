@@ -1,10 +1,10 @@
 import { useState } from 'react'
-import { adicionarProdutoAPI } from '@/services/api'
+import { adicionarTarefaAPI } from '@/services/api'
 
-export default function AdicionarProduto({ isOpen, onClose, onSuccess }) {
+export default function AdicionarTarefa({ isOpen, onClose, onSuccess }) {
   const [formData, setFormData] = useState({
     nome: '',
-    preco: ''
+    checked: false
   })
 
   function handleChange(e) {
@@ -18,18 +18,18 @@ export default function AdicionarProduto({ isOpen, onClose, onSuccess }) {
     e.preventDefault()
 
     try {
-      await adicionarProdutoAPI(formData)
-      alert('Produto adicionado com sucesso!')
-      setFormData({ nome: '', preco: '' })
+      await adicionarTarefaAPI(formData)
+      alert('Tarefa adicionada com sucesso!')
+      setFormData({ nome: '', checked: false })
       onSuccess()
       onClose()
     } catch (error) {
-      alert('Erro ao adicionar produto')
+      alert('Erro ao adicionar tarefa')
     }
   }
 
   function handleClose() {
-    setFormData({ nome: '', preco: '' })
+    setFormData({ nome: '', checked: false })
     onClose()
   }
 
@@ -39,7 +39,7 @@ export default function AdicionarProduto({ isOpen, onClose, onSuccess }) {
     <div className="fixed inset-0 bg-white bg-opacity-30 backdrop-blur-sm flex items-center justify-center z-50">
       <div className="bg-white rounded-lg p-6 w-full max-w-md mx-4 max-h-[90vh] overflow-y-auto shadow-2xl border border-gray-200">
         <div className="flex justify-between items-center mb-6">
-          <h2 className="text-2xl font-bold text-gray-900">➕ Adicionar Produto</h2>
+          <h2 className="text-2xl font-bold text-gray-900">➕ Adicionar Tarefa</h2>
           <button onClick={handleClose} className="text-gray-400 hover:text-gray-600 text-2xl">
             ✕
           </button>
@@ -48,16 +48,9 @@ export default function AdicionarProduto({ isOpen, onClose, onSuccess }) {
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
             <label htmlFor="nome" className="block text-sm font-medium text-gray-700 mb-2">
-              Nome do Produto
+              Nome da Tarefa
             </label>
-            <input type="text" id="nome" name="nome" value={formData.nome} onChange={handleChange} required className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Ex: Smartphone Pro" />
-          </div>
-
-          <div>
-            <label htmlFor="preco" className="block text-sm font-medium text-gray-700 mb-2">
-              Preço (€)
-            </label>
-            <input type="number" step="0.01" id="preco" name="preco" value={formData.preco} onChange={handleChange} required className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Ex: 299.99" />
+            <input type="text" id="nome" name="nome" value={formData.nome} onChange={handleChange} required className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="" />
           </div>
 
           <div className="flex space-x-3 pt-4">

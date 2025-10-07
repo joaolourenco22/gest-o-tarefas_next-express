@@ -25,74 +25,74 @@ app.use(express.json());   // Permite processar JSON no body das requisições P
 // Ficheiro JSON que funciona como base de dados simples
 const DB_FILE = './db.json';
 
-// Função para ler produtos do ficheiro JSON
-function carregarProdutos() {
+// Função para ler tarefas do ficheiro JSON
+function carregarTarefas() {
   if (!fs.existsSync(DB_FILE)) return [];                    // Se ficheiro não existe, retorna array vazio
   const data = JSON.parse(fs.readFileSync(DB_FILE, 'utf-8')); // Lê e converte JSON para objeto
-  return data.produtos || [];                                 // Retorna array de produtos ou array vazio
+  return data.tarefas || [];                                 // Retorna array de tarefas ou array vazio
 }
 
-// Função para guardar produtos no ficheiro JSON
-function guardarProdutos(produtos) {
-  const data = { produtos };                                   // Cria objeto com array de produtos
+// Função para guardar tarefas no ficheiro JSON
+function guardarTarefas(tarefas) {
+  const data = { tarefas };                                   // Cria objeto com array de tarefas
   fs.writeFileSync(DB_FILE, JSON.stringify(data, null, 2));   // Escreve no ficheiro com formatação (2 espaços)
 }
 
 
 // ===== ROTAS DA API REST =====
 
-// GET /api/produtos - Buscar todos os produtos
-app.get('/api/produtos', (req, res) => {
-  res.json(carregarProdutos());  // Retorna todos os produtos em formato JSON
+// GET /api/tarefas - Buscar todas as tarefas
+app.get('/api/tarefas', (req, res) => {
+  res.json(carregarTarefas());  // Retorna todas as tarefas em formato JSON
 });
 
-// GET /api/produtos/:id - Buscar produto específico por ID
-app.get('/api/produtos/:id', (req, res) => {
-  const produtos = carregarProdutos();                               // Carrega todos os produtos
-  const produto = produtos.find(p => p.id === parseInt(req.params.id)); // Procura produto pelo ID
-  if (!produto) return res.status(404).json({ erro: 'Produto não encontrado' }); // Se não encontrar, retorna erro 404
-  res.json(produto);  // Retorna o produto encontrado
+// GET /api/tarefas/:id - Buscar tarefa específica por ID
+app.get('/api/tarefas/:id', (req, res) => {
+  const tarefas = carregarTarefas();                               // Carrega todas as tarefas
+  const tarefa = tarefas.find(p => p.id === parseInt(req.params.id)); // Procura tarefa pelo ID
+  if (!tarefa) return res.status(404).json({ erro: 'Tarefa não encontrada' }); // Se não encontrar, retorna erro 404
+  res.json(tarefa);  // Retorna a tarefa encontrada
 });
 
-// POST /api/produtos - Criar novo produto
-app.post('/api/produtos', (req, res) => {
-  const produtos = carregarProdutos();                        // Carrega produtos existentes
-  const { nome, preco } = req.body;        // Extrai dados do body da requisição
+// POST /api/tarefas - Criar nova tarefa
+app.post('/api/tarefas', (req, res) => {
+  const tarefas = carregarTarefas();                        // Carrega tarefas existentes
+  const { nome, checked } = req.body;        // Extrai dados do body da requisição
   
   // Cria novo produto com ID auto-incrementado
-  const novoProduto = {
-    id: produtos.length ? produtos[produtos.length - 1].id + 1 : 1,  // ID = último ID + 1, ou 1 se for o primeiro
+  const novaTarefa = {
+    id: tarefas.length ? tarefas[tarefas.length - 1].id + 1 : 1,  // ID = último ID + 1, ou 1 se for o primeiro
     nome,
-    preco: parseFloat(preco),      // Converte string para número decimal
+    checked: checked === 'false',      // Converte string para booleano
   };
-  
-  produtos.push(novoProduto);      // Adiciona ao array
-  guardarProdutos(produtos);       // Guarda no ficheiro
-  res.status(201).json(novoProduto); // Retorna produto criado com status 201 (Created)
+
+  tarefas.push(novaTarefa);      // Adiciona ao array
+  guardarTarefas(tarefas);       // Guarda no ficheiro
+  res.status(201).json(novaTarefa); // Retorna tarefa criada com status 201 (Created)
 });
 
-// PUT /api/produtos/:id - Atualizar produto existente
-app.put('/api/produtos/:id', (req, res) => {
-  const produtos = carregarProdutos();                                    // Carrega todos os produtos
-  const index = produtos.findIndex(p => p.id === parseInt(req.params.id)); // Encontra índice do produto
-  if (index === -1) return res.status(404).json({ erro: 'Produto não encontrado' }); // Se não encontrar, erro 404
-  
-  // Atualiza produto mantendo dados originais + dados novos (spread operator)
-  produtos[index] = { ...produtos[index], ...req.body };
-  
-  guardarProdutos(produtos);       // Guarda alterações no ficheiro
-  res.json(produtos[index]);       // Retorna produto atualizado
+// PUT /api/tarefas/:id - Atualizar tarefa existente
+app.put('/api/tarefas/:id', (req, res) => {
+  const tarefas = carregarTarefas();                                    // Carrega todos os produtos
+  const index = tarefas.findIndex(p => p.id === parseInt(req.params.id)); // Encontra índice do produto
+  if (index === -1) return res.status(404).json({ erro: 'Tarefa não encontrada' }); // Se não encontrar, erro 404
+
+  // Atualiza tarefa mantendo dados originais + dados novos (spread operator)
+  tarefas[index] = { ...tarefas[index], ...req.body };
+
+  guardarTarefas(tarefas);       // Guarda alterações no ficheiro
+  res.json(tarefas[index]);       // Retorna tarefa atualizada
 });
 
-// DELETE /api/produtos/:id - Eliminar produto
-app.delete('/api/produtos/:id', (req, res) => {
-  let produtos = carregarProdutos();                                      // Carrega todos os produtos
-  const index = produtos.findIndex(p => p.id === parseInt(req.params.id)); // Encontra índice do produto
-  if (index === -1) return res.status(404).json({ erro: 'Produto não encontrado' }); // Se não encontrar, erro 404
-  
-  produtos.splice(index, 1);         // Remove produto do array (splice remove 1 elemento no índice)
-  guardarProdutos(produtos);         // Guarda array atualizado no ficheiro
-  res.json({ mensagem: 'Produto eliminado com sucesso' }); // Confirma eliminação
+// DELETE /api/tarefas/:id - Eliminar tarefa
+app.delete('/api/tarefas/:id', (req, res) => {
+  let tarefas = carregarTarefas();                                      // Carrega todos os produtos
+  const index = tarefas.findIndex(p => p.id === parseInt(req.params.id)); // Encontra índice do produto
+  if (index === -1) return res.status(404).json({ erro: 'Tarefa não encontrada' }); // Se não encontrar, erro 404
+
+  tarefas.splice(index, 1);         // Remove produto do array (splice remove 1 elemento no índice)
+  guardarTarefas(tarefas);         // Guarda array atualizado no ficheiro
+  res.json({ mensagem: 'Tarefa eliminada com sucesso' }); // Confirma eliminação
 });
 
 

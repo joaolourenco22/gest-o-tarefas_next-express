@@ -7,15 +7,15 @@ export default function Home() {
         Bem-vindo à Nossa Loja
       </h1>
       <p className="text-xl text-gray-600 mb-8">
-        Gestão de produtos com Next.js e Express
+        Gestão de tarefas com Next.js e Express
       </p>
       
       <div className="space-x-4">
-        <Link href="/produtos" className="bg-blue-500 hover:bg-blue-600 text-white font-bold py-3 px-6 rounded-lg transition-colors">
-          Ver Produtos
+        <Link href="/tarefas" className="bg-blue-500 hover:bg-blue-600 text-white font-bold py-3 px-6 rounded-lg transition-colors">
+          Ver Tarefas
         </Link>
-        <Link href="/api/produtos" className="bg-green-500 hover:bg-green-600 text-white font-bold py-3 px-6 rounded-lg transition-colors" target="_blank">
-          API de Produtos
+        <Link href="/api/tarefas" className="bg-green-500 hover:bg-green-600 text-white font-bold py-3 px-6 rounded-lg transition-colors" target="_blank">
+          API de Tarefas
         </Link>
       </div>
     </div>
